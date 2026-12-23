@@ -68,7 +68,9 @@ The testbench in `tb_sync_fifo.v` runs these stimulus scenarios:
 2. Repeats a write followed by a read for eight iterations, using powers of two as input data.
 3. Attempts nine writes into an eight-entry FIFO, then performs eight reads to exercise the capacity limit.
 
-The testbench prints data and the full/empty flags. It is a stimulus-and-observation testbench, not a self-checking testbench: it does not automatically compare expected data or issue PASS/FAIL results.
+The testbench drives control and data inputs on the falling clock edge, allowing them to settle before the FIFO samples them on the next rising edge. Read data and status flags are displayed after a short delay following the rising edge so nonblocking assignments in the DUT have updated.
+
+This is a stimulus-and-observation testbench, not a self-checking testbench: it does not automatically compare expected data or issue PASS/FAIL results.
 
 ## Simulation Tools
 
@@ -76,7 +78,7 @@ The testbench prints data and the full/empty flags. It is a stimulus-and-observa
 - Icarus Verilog
 - EPWave
 
-See [simulation results](simulation_results.md) and the [simulation waveform](sync_fifo_waveform.png).
+See [simulation results](simulation_results.md) and the [simulation waveform](sync_fifo_waveform.png). The waveform and simulation log should be regenerated after running the updated testbench.
 
 ## Author
 
