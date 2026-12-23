@@ -48,4 +48,4 @@ This is a stimulus-and-observation testbench. It displays data and flags but doe
 
 ## Waveform
 
-The waveform screenshot from the updated EDA Playground run is available in the repository as sync_fifo_waveform.png.
+The waveform screenshot from the updated EDA Playground run is stored in the repository as [waveform.png](waveform.png).
