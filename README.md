@@ -78,7 +78,7 @@ This is a stimulus-and-observation testbench, not a self-checking testbench: it 
 - Icarus Verilog
 - EPWave
 
-See [simulation results](simulation_results.md) and the [simulation waveform](sync_fifo_waveform.png). The waveform and simulation log should be regenerated after running the updated testbench.
+See [simulation results](simulation_results.md) and the [simulation waveform](sync_fifo_waveform.png) for the latest recorded run.
 
 ## Author
 
