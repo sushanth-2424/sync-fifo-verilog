@@ -1,52 +1,83 @@
 # Synchronous FIFO Design in Verilog
 
 ## Overview
-This project implements a Synchronous First-In First-Out (FIFO) memory using Verilog HDL.
 
-A FIFO is a memory buffer that follows the First-In First-Out principle, where the first data written into the buffer is the first data to be read.
+This project implements a parameterized synchronous First-In First-Out (FIFO) buffer using Verilog HDL. A FIFO returns data in the same order in which it was written.
 
 ## Design Specifications
-- FIFO Type: Synchronous FIFO
-- Data Width: 32 bits
-- FIFO Depth: 8 entries
-- Clock: Single clock
-- Reset: Active-low reset
+
+- **FIFO type:** Synchronous FIFO
+- **Data width:** 32 bits (default)
+- **FIFO depth:** 8 entries (default)
+- **Clock:** Single clock
+- **Reset:** Active-low asynchronous reset for the read and write pointers
+- **Control:** Chip select, write enable, and read enable
+
+The pointer-wrap and full-detection logic is intended for power-of-two FIFO depths.
 
 ## Features
-- Write and read operations
+
+- Parameterized data width and FIFO depth
+- Register-array-based FIFO storage
+- Read and write pointers with an extra wrap bit
 - Full and empty status flags
-- Read and write pointers
-- Synchronous operation
-- Testbench-based functional verification
+- Write protection when full and read protection when empty
+
+## Architecture
+
+The FIFO uses a shared clock and two independent pointer-control paths. The write path stores input data at the address selected by the write pointer. The read path presents stored data from the address selected by the read pointer. The pointer values are used to generate the full and empty flags.
+
+```mermaid
+flowchart LR
+    IN[ data_in ] --> WM[ FIFO memory ]
+    WP[Write pointer] --> WM
+    WM --> RM[Read data path]
+    RP[Read pointer] --> RM
+    RM --> OUT[data_out]
+
+    CLK((clk)) --> WC[Write control]
+    CLK --> RC[Read control]
+    CS[cs and wr_en] --> WC
+    CS2[cs and rd_en] --> RC
+    WC --> WP
+    RC --> RP
+
+    WP --> FE[Full / Empty logic]
+    RP --> FE
+    FE --> FLAGS[full and empty]
+    RST[rst_n] --> WP
+    RST --> RP
+```
 
 ## Project Structure
+
 ```text
 sync-fifo-verilog/
-├── sync_fifo.v
+├── fifo_sync.v
 ├── tb_sync_fifo.v
-└── README.md
+├── README.md
+├── simulation_results.md
+└── sync_fifo_waveform.png
 ```
 
 ## Verification
-The FIFO design is tested using a Verilog testbench that verifies its read and write operations and status flags.
 
-## Tools Used
-- Verilog HDL
+The testbench in `tb_sync_fifo.v` runs these stimulus scenarios:
+
+1. Writes two values (10 and 55), then reads them back.
+2. Repeats a write followed by a read for eight iterations, using powers of two as input data.
+3. Attempts nine writes into an eight-entry FIFO, then performs eight reads to exercise the capacity limit.
+
+The testbench prints data and the full/empty flags. It is a stimulus-and-observation testbench, not a self-checking testbench: it does not automatically compare expected data or issue PASS/FAIL results.
+
+## Simulation Tools
+
 - EDA Playground
+- Icarus Verilog
+- EPWave
 
-## Verification
-
-The FIFO design was tested using a Verilog testbench in EDA Playground with Icarus Verilog.
-
-The testbench includes:
-
-- Basic write and read operations using different data values.
-- Verification of FIFO data ordering through read operations.
-- Multiple consecutive write operations.
-- An attempt to exceed the FIFO capacity by performing nine writes into an eight-entry FIFO.
-- Monitoring of FIFO full and empty status flags during read and write operations.
-
-Simulation waveforms and console output are included in the repository.
+See [simulation results](simulation_results.md) and the [simulation waveform](sync_fifo_waveform.png).
 
 ## Author
+
 Sushanth Reddy
