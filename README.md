@@ -34,5 +34,19 @@ The FIFO design is tested using a Verilog testbench that verifies its read and w
 - Verilog HDL
 - EDA Playground
 
+## Verification
+
+The FIFO design was tested using a Verilog testbench in EDA Playground with Icarus Verilog.
+
+The testbench includes:
+
+- Basic write and read operations using different data values.
+- Verification of FIFO data ordering through read operations.
+- Multiple consecutive write operations.
+- An attempt to exceed the FIFO capacity by performing nine writes into an eight-entry FIFO.
+- Monitoring of FIFO full and empty status flags during read and write operations.
+
+Simulation waveforms and console output are included in the repository.
+
 ## Author
 Sushanth Reddy
