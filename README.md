@@ -57,7 +57,7 @@ sync-fifo-verilog/
 ├── tb_sync_fifo.v
 ├── README.md
 ├── simulation_results.md
-└── sync_fifo_waveform.png
+└── waveform.png
 ```
 
 ## Verification
@@ -78,7 +78,7 @@ This is a stimulus-and-observation testbench, not a self-checking testbench: it 
 - Icarus Verilog
 - EPWave
 
-See [simulation results](simulation_results.md) and the [simulation waveform](sync_fifo_waveform.png) for the latest recorded run.
+See [simulation results](simulation_results.md) and the [latest simulation waveform](waveform.png).
 
 ## Author
 
